@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (error) {
             console.error(error);
-            alert('Une erreur est survenue lors de la génération de la recette. Vérifiez votre clé API Groq.');
+            alert(`Erreur: ${error.message}\n\nVérifiez que votre clé API est correcte et active.`);
         } finally {
             loadingSection.classList.add('hidden');
         }
@@ -92,7 +92,8 @@ Formatte ta réponse en Markdown avec :
         });
 
         if (!response.ok) {
-            throw new Error(`API Error: ${response.status}`);
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.error?.message || `API Error: ${response.status}`);
         }
 
         const data = await response.json();
