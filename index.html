@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Recettes IA | Chef Virtuel</title>
+    <meta name="description" content="Générez des recettes de cuisine uniques et délicieuses à partir de vos ingrédients grâce à l'Intelligence Artificielle.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="title">Chef <span class="gradient-text">Virtuel</span></h1>
+            <p class="subtitle">Créez des plats d'exception avec ce que vous avez dans votre frigo, grâce à l'IA.</p>
+        </header>
+
+        <section class="glass-panel input-section">
+            <div class="input-group">
+                <label for="ingredients"><i class="fa-solid fa-carrot"></i> Vos ingrédients</label>
+                <div class="input-wrapper">
+                    <input type="text" id="ingredients" placeholder="ex: Poulet, riz, brocoli, sauce soja..." autocomplete="off">
+                    <button id="generate-btn" class="btn-primary">
+                        <span>Générer</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+                <p class="hint">Séparez les ingrédients par des virgules.</p>
+            </div>
+            
+            <div class="api-key-group">
+                <label for="api-key"><i class="fa-solid fa-key"></i> Clé API Groq (Optionnelle, par défaut une démo peut s'afficher)</label>
+                <input type="password" id="api-key" placeholder="gsk_..." autocomplete="off">
+            </div>
+        </section>
+
+        <section id="loading-section" class="loading-section hidden">
+            <div class="loader"></div>
+            <p>Le chef réfléchit à votre recette...</p>
+        </section>
+
+        <section id="recipe-result" class="glass-panel result-section hidden">
+            <div class="recipe-header">
+                <h2 id="recipe-title">Titre de la recette</h2>
+                <button id="copy-btn" class="btn-icon" title="Copier la recette"><i class="fa-regular fa-copy"></i></button>
+            </div>
+            <div id="recipe-content" class="recipe-content">
+                <!-- Recipe content will be generated here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Projet réalisé par <strong>Bahrini Soufia</strong></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
